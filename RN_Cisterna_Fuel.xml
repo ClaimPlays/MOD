@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<vehicle type="waterTrailerHookLift" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs22/vehicle.xsd">
+    <annotation>Copyright (C) GIANTS Software GmbH, All Rights Reserved.</annotation>
+
+    <storeData>
+        <name>Tank Diesel
+                        Tank Diesel
+			Cisterna Diesel</name>
+        <functions>
+            <function>$l10n_function_hookLiftContainer</function>
+        </functions>
+        <image>RN_Cisterna_fuel.dds</image>
+        <price>500</price>
+        <lifetime>600</lifetime>
+        <rotation>0</rotation>
+        <brand>LIZARD</brand>
+        <category>Misc</category>
+    </storeData>
+
+    <base>
+        <typeDesc>$l10n_typeDesc_container</typeDesc>
+        <filename>RN_Cisterna.i3d</filename>
+        <size width="2.7" length="3.5" lengthOffset="0"/>
+        <components>
+            <component centerOfMass="0 -1.3 0" solverIterationCount="10" mass="1000"/>
+        </components>
+        <schemaOverlay name="IMPLEMENT" attacherJointPosition="0 0"/>
+    </base>
+
+    <configurationSets>
+        <configurationSet name="$l10n_configuration_Diesel">
+            <configuration index="1" name="fillUnit"/>
+        </configurationSet>
+    </configurationSets>
+
+    <attachable>
+        <inputAttacherJoints>
+            <inputAttacherJoint node="RN_Attach_Kontejner" jointType="hookLift" allowsJointRotLimitMovement="false" forceSelectionOnAttach="false" upperRotationOffset="0"/>
+        </inputAttacherJoints>
+    </attachable>
+	
+	<waterTrailer fillUnitIndex="1" fillLitersPerSecond="450" fillNode="RN_Cisterna_main">
+        <sounds>
+            <refill template="DEFAULT_REFUEL_SOUND" linkNode="0>"/>
+        </sounds>
+    </waterTrailer>
+
+    <fillUnit>
+        <fillUnitConfigurations>
+            <fillUnitConfiguration price="50">
+                <fillUnits>
+                    <fillUnit capacity="5000" fillTypes="DIESEL" unitTextOverride="$l10n_unit_literShort">
+                        <exactFillRootNode node="exactFillRootNode"/>
+                    </fillUnit>
+                </fillUnits>
+                <objectChange node="RN_Deco_Fuel" visibilityActive="true"/>
+                <objectChange node="RN_Cisterna_Koncovka_nafta" visibilityActive="true"/>
+            </fillUnitConfiguration>
+        </fillUnitConfigurations>
+    </fillUnit>
+
+    <fillTriggerVehicle triggerNode="fillTrigger" fillUnitIndex="1" litersPerSecond="650"/>
+    <dischargeable>
+        <dischargeNode node="dischargeNode" canDischargeToGround="false" emptySpeed="650" fillUnitIndex="1">
+            <info length="0.5" width="1.0" zOffset="0.4"/>
+            <trigger node="dischargeTrigger"/>
+        </dischargeNode>
+    </dischargeable>
+
+    <foliageBending>
+        <bendingNode minX="-1.35" maxX="1.35" minZ="-1.5" maxZ="1.5" yOffset="0"/>
+    </foliageBending>
+
+    <designMaterialConfigurations useDefaultColors="false" defaultColorIndex="1">
+        <designMaterialConfiguration color="0 0 0" material="0" name="$l10n_Black" price="50"/>
+        <designMaterialConfiguration color="0.8 0.5 0.08" material="0" name="$l10n_Yellow" price="50"/>
+        <designMaterialConfiguration color="0.07 0.12 0.07" material="0" name="$l10n_Green" price="50"/>
+        <designMaterialConfiguration color="0.07 0.15 0.07" material="0" name="$l10n_Green" price="50"/>
+        <designMaterialConfiguration color="0.05 0.12 0.05" material="0" name="$l10n_Green" price="50"/>
+        <designMaterialConfiguration color="0.02 0.14 0.07" material="0" name="$l10n_Green" price="50"/>
+        <designMaterialConfiguration color="0.05 0.2 0.32" material="0" name="$l10n_Blue" price="50"/>
+        <designMaterialConfiguration color="0.05 0.2 0.4" material="0" name="$l10n_Blue" price="50"/>
+        <designMaterialConfiguration color="0.05 0.15 0.25" material="0" name="$l10n_Blue" price="50"/>
+        <designMaterialConfiguration color="0.1 0.2 0.3" material="0" name="$l10n_Blue" price="50"/>
+        <designMaterialConfiguration color="0.3 0.07 0.07" material="0" name="$l10n_Red" price="50"/>
+        <designMaterialConfiguration color="0.3 0.05 0.05" material="0" name="$l10n_Red" price="50"/>
+        <designMaterialConfiguration color="0.2 0.07 0.07" material="0" name="$l10n_Red" price="50"/>
+        <designMaterialConfiguration color="0.120 0.296 0.132" material="0" name="$l10n_Green" price="50"/>
+        <designMaterialConfiguration color="0.027 0.102 0.043" material="0" name="$l10n_Green" price="50"/>
+        <designMaterialConfiguration color="0.287 0.025 0.037" material="0" name="$l10n_Red" price="50"/>
+        <designMaterialConfiguration color="0.300 0.040 0.040" material="0" name="$l10n_Red" price="50"/>
+        <designMaterialConfiguration color="0.386 0.022 0.014" material="0" name="$l10n_RAL3000" price="50"/>
+        <designMaterialConfiguration color="0.497 0.013 0.005" material="0" name="$l10n_RAL3020" price="50"/>
+        <designMaterialConfiguration color="0.000 0.087 0.242" material="0" name="$l10n_RAL5005" price="50"/>
+        <designMaterialConfiguration color="0.000 0.210 0.500" material="0" name="$l10n_RAL5015" price="50"/>
+        <designMaterialConfiguration color="0.000 0.178 0.184" material="0" name="$l10n_RAL5021" price="50"/>
+        <designMaterialConfiguration color="0.015 0.141 0.201" material="0" name="$l10n_RAL5025" price="50"/>
+        <designMaterialConfiguration color="0.000 0.058 0.054" material="0" name="$l10n_RAL6004" price="50"/>
+        <designMaterialConfiguration color="0.006 0.054 0.032" material="0" name="$l10n_RAL6005" price="50"/>
+        <designMaterialConfiguration color="0.200 0.200 0.100" material="0" name="$l10n_RAL6013" price="50"/>
+        <designMaterialConfiguration color="0.000 0.141 0.072" material="0" name="$l10n_RAL6016" price="50"/>
+        <designMaterialConfiguration color="0.254 0.319 0.184" material="0" name="$l10n_RAL6021" price="50"/>
+        <designMaterialConfiguration color="0.111 0.155 0.043" material="0" name="$l10n_RAL6025" price="50"/>
+        <designMaterialConfiguration color="0.016 0.212 0.084" material="0" name="$l10n_RAL6032" price="50"/>
+        <designMaterialConfiguration color="0.061 0.242 0.212" material="0" name="$l10n_RAL6033" price="50"/>
+        <designMaterialConfiguration color="0.195 0.413 0.413" material="0" name="$l10n_RAL6034" price="50"/>
+        <designMaterialConfiguration color="0.105 0.138 0.153" material="0" name="$l10n_RAL7031" price="50"/>
+        <designMaterialConfiguration color="0.558 0.571 0.552" material="0" name="$l10n_RAL7035" price="50"/>
+        <designMaterialConfiguration color="0.010 0.009 0.009" material="0" name="$l10n_RAL8022" price="50"/>
+        <designMaterialConfiguration color="0.024 0.024 0.025" material="0" name="$l10n_RAL9004" price="50"/>
+        <designMaterialConfiguration color="0.60 0.00 0.00" material="0" name="$l10n_FtRed" price="50"/>
+        <designMaterialConfiguration color="0.02 0.25 0.60" material="0" name="$l10n_FtBlue" price="50"/>
+        <designMaterialConfiguration color="0.04 0.05 0.02" material="0" name="$l10n_FtDarkGreen" price="50"/>
+        <designMaterialConfiguration color="0.06 0.04 0.02" material="0" name="$l10n_FtDarkBrown" price="50"/>
+        <designMaterialConfiguration color="0.20 0.20 0.10" material="0" name="$l10n_FtBrown" price="50"/>
+        <designMaterialConfiguration color="0.30 0.30 0.20" material="0" name="$l10n_FtLightBrown" price="50"/>
+        <designMaterialConfiguration color="0.25 0.35 0.08" material="0" name="$l10n_FtGreen" price="50"/>
+        <designMaterialConfiguration color="0.80 0.80 0.80" isDefault="true" material="0" name="$l10n_FtWhite" price="0"/>
+        <designMaterialConfiguration color="0.80 1.00 0.70" material="0" name="$l10n_FtLightGreen" price="50"/>
+        <designMaterialConfiguration color="0.60 0.40 0.00" material="0" name="$l10n_FtYellow" price="50"/>
+        <material name="Deco_mat" shaderParameter="colorMat0"/>
+    </designMaterialConfigurations>
+
+    <baseMaterial>
+        <material name="Cisterna_mat" baseNode="RN_Cisterna">
+            <shaderParameter name="colorMat0" value="0.2 0.32 0.35 0"/>
+        </material>
+        <material name="Deco_mat" baseNode="RN_Deco_Fuel">
+            <shaderParameter name="colorMat0" value="0 0 0 0"/>
+        </material>
+    </baseMaterial>
+
+    <baseMaterialConfigurations defaultColorIndex="1" useDefaultColors="false">
+        <baseMaterialConfiguration color="0.2 0.32 0.35" material="0" name="$l10n_Blue" price="250"/>
+        <baseMaterialConfiguration color="1 1 1" material="0" name="$l10n_White" price="250"/>
+        <baseMaterialConfiguration color="0.33 0.32 0.31" material="0" name="$l10n_Gray" price="250"/>
+        <baseMaterialConfiguration color="0.5 0.13 0.074" material="0" name="$l10n_Red" price="250"/>
+        <baseMaterialConfiguration color="0.07 0.12 0.07" material="0" name="$l10n_Green" price="250"/>
+        <baseMaterialConfiguration color="0.07 0.15 0.07" material="0" name="$l10n_Green" price="250"/>
+        <baseMaterialConfiguration color="0.05 0.12 0.05" material="0" name="$l10n_Green" price="250"/>
+        <baseMaterialConfiguration color="0.02 0.14 0.07" material="0" name="$l10n_Green" price="250"/>
+        <baseMaterialConfiguration color="0.05 0.2 0.32" material="0" name="$l10n_Blue" price="250"/>
+        <baseMaterialConfiguration color="0.05 0.2 0.4" material="0" name="$l10n_Blue" price="250"/>
+        <baseMaterialConfiguration color="0.05 0.15 0.25" material="0" name="$l10n_Blue" price="250"/>
+        <baseMaterialConfiguration color="0.1 0.2 0.3" material="0" name="$l10n_Blue" price="250"/>
+        <baseMaterialConfiguration color="0.3 0.07 0.07" material="0" name="$l10n_Red" price="250"/>
+        <baseMaterialConfiguration color="0.3 0.05 0.05" material="0" name="$l10n_Red" price="250"/>
+        <baseMaterialConfiguration color="0.2 0.07 0.07" material="0" name="$l10n_Red" price="250"/>
+        <baseMaterialConfiguration color="0.8 0.5 0.08" material="0" name="$l10n_Yellow" price="250"/>
+        <baseMaterialConfiguration color="0.120 0.296 0.132" material="0" name="$l10n_Green" price="250"/>
+        <baseMaterialConfiguration color="0.027 0.102 0.043" material="0" name="$l10n_Green" price="250"/>
+        <baseMaterialConfiguration color="0.287 0.025 0.037" material="0" name="$l10n_Red" price="250"/>
+        <baseMaterialConfiguration color="0.300 0.040 0.040" material="0" name="$l10n_Red" price="250"/>
+        <baseMaterialConfiguration color="0.386 0.022 0.014" material="0" name="$l10n_RAL3000" price="250"/>
+        <baseMaterialConfiguration color="0.497 0.013 0.005" material="0" name="$l10n_RAL3020" price="250"/>
+        <baseMaterialConfiguration color="0.000 0.087 0.242" material="0" name="$l10n_RAL5005" price="250"/>
+        <baseMaterialConfiguration color="0.000 0.210 0.500" material="0" name="$l10n_RAL5015" price="250"/>
+        <baseMaterialConfiguration color="0.000 0.178 0.184" material="0" name="$l10n_RAL5021" price="250"/>
+        <baseMaterialConfiguration color="0.015 0.141 0.201" material="0" name="$l10n_RAL5025" price="250"/>
+        <baseMaterialConfiguration color="0.000 0.058 0.054" material="0" name="$l10n_RAL6004" price="250"/>
+        <baseMaterialConfiguration color="0.006 0.054 0.032" material="0" name="$l10n_RAL6005" price="250"/>
+        <baseMaterialConfiguration color="0.200 0.200 0.100" material="0" name="$l10n_RAL6013" price="250"/>
+        <baseMaterialConfiguration color="0.000 0.141 0.072" material="0" name="$l10n_RAL6016" price="250"/>
+        <baseMaterialConfiguration color="0.254 0.319 0.184" material="0" name="$l10n_RAL6021" price="250"/>
+        <baseMaterialConfiguration color="0.111 0.155 0.043" material="0" name="$l10n_RAL6025" price="250"/>
+        <baseMaterialConfiguration color="0.016 0.212 0.084" material="0" name="$l10n_RAL6032" price="250"/>
+        <baseMaterialConfiguration color="0.061 0.242 0.212" material="0" name="$l10n_RAL6033" price="250"/>
+        <baseMaterialConfiguration color="0.195 0.413 0.413" material="0" name="$l10n_RAL6034" price="250"/>
+        <baseMaterialConfiguration color="0.105 0.138 0.153" material="0" name="$l10n_RAL7031" price="250"/>
+        <baseMaterialConfiguration color="0.558 0.571 0.552" material="0" name="$l10n_RAL7035" price="250"/>
+        <baseMaterialConfiguration color="0.010 0.009 0.009" material="0" name="$l10n_RAL8022" price="250"/>
+        <baseMaterialConfiguration color="0.024 0.024 0.025" isDefault="true" material="0" name="$l10n_RAL9004" price="0"/>
+        <baseMaterialConfiguration color="0.60 0.00 0.00" material="0" name="$l10n_FtRed" price="250"/>
+        <baseMaterialConfiguration color="0.02 0.25 0.60" material="0" name="$l10n_FtBlue" price="250"/>
+        <baseMaterialConfiguration color="0.04 0.05 0.02" material="0" name="$l10n_FtDarkGreen" price="250"/>
+        <baseMaterialConfiguration color="0.06 0.04 0.02" material="0" name="$l10n_FtDarkBrown" price="250"/>
+        <baseMaterialConfiguration color="0.20 0.20 0.10" material="0" name="$l10n_FtBrown" price="250"/>
+        <baseMaterialConfiguration color="0.30 0.30 0.20" material="0" name="$l10n_FtLightBrown" price="250"/>
+        <baseMaterialConfiguration color="0.25 0.35 0.08" material="0" name="$l10n_FtGreen" price="250"/>
+        <baseMaterialConfiguration color="0.80 0.80 0.80" material="0" name="$l10n_FtWhite" price="250"/>
+        <baseMaterialConfiguration color="0.80 1.00 0.70" material="0" name="$l10n_FtLightGreen" price="250"/>
+        <baseMaterialConfiguration color="0.60 0.40 0.00" material="0" name="$l10n_FtYellow" price="250"/>
+		<material name="Cisterna_mat" shaderParameter="colorMat0"/>
+    </baseMaterialConfigurations>
+
+    <wearable wearDuration="480" workMultiplier="5" fieldMultiplier="2"/>
+    <washable dirtDuration="90" washDuration="1" workMultiplier="3" fieldMultiplier="2"/>
+    <tipOccluder>
+        <occlusionArea start="tipOcclusionArea1Start" width="tipOcclusionArea1Width" height="tipOcclusionArea1Height"/>
+    </tipOccluder>
+	
+	<ai>
+        <allowTurnBackward value="true"/>
+        <agentAttachment jointNode="0>" width="2.5" height="2.8" length="2" lengthOffset="0" hasCollision="false"/>
+    </ai>
+
+    <i3dMappings>
+        <i3dMapping id="RN_Cisterna_main" node="0>"/>
+        <i3dMapping id="RN_Cisterna" node="0>0"/>
+        <i3dMapping id="RN_Attach_Kontejner" node="0>0|0"/>
+        <i3dMapping id="Drzaky" node="0>0|1|2"/>
+        <i3dMapping id="exactFillRootNode" node="0>0|2|0"/>
+        <i3dMapping id="fillTrigger" node="0>0|2|1"/>
+        <i3dMapping id="dischargeNode" node="0>0|2|2"/>
+        <i3dMapping id="dischargeTrigger" node="0>0|2|3"/>
+        <i3dMapping id="tipOcclusionArea1Start" node="0>0|3|0"/>
+        <i3dMapping id="tipOcclusionArea1Width" node="0>0|3|1"/>
+        <i3dMapping id="tipOcclusionArea1Height" node="0>0|3|2"/>
+        <i3dMapping id="RN_Deco_Digestat" node="0>0|4|0"/>
+        <i3dMapping id="RN_Deco_Water" node="0>0|4|1"/>
+        <i3dMapping id="RN_Deco_Liquid" node="0>0|4|2"/>
+        <i3dMapping id="RN_Deco_Herbicid" node="0>0|4|3"/>
+        <i3dMapping id="RN_Deco_Fuel" node="0>0|4|4"/>
+        <i3dMapping id="RN_Deco_Milk" node="0>0|4|5"/>
+        <i3dMapping id="RN_Deco_Slurry" node="0>0|4|6"/>
+        <i3dMapping id="camlock_male_flange" node="0>1"/>
+        <i3dMapping id="connector_node" node="0>1|0"/>
+        <i3dMapping id="hose_connector" node="0>2"/>
+        <i3dMapping id="handle_connector" node="0>2|0"/>
+        <i3dMapping id="hose_clamp" node="0>2|1"/>
+        <i3dMapping id="link" node="0>2|1|0"/>
+        <i3dMapping id="connector_node1" node="0>2|2"/>
+        <i3dMapping id="RN_Cisterna_Koncovka_nafta" node="0>3"/>
+        <i3dMapping id="RN_Cisterna_Koncovka" node="0>4"/>
+        <i3dMapping id="RN_Cisterna_Paka" node="0>4|0"/>
+        <i3dMapping id="Attach_hose" node="0>5"/>
+        <i3dMapping id="Park" node="0>5|0"/>
+        <i3dMapping id="Park1" node="0>5|1"/>
+    </i3dMappings>
+</vehicle>

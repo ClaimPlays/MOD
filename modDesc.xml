@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="61">
+    <author>Happy_M0le</author>
+
+    <version>1.0.1.0</version>
+
+    <title>
+        <en>RN 8012 Pack</en>
+    </title>
+
+    <description>
+        <en><![CDATA[Contains: Chain container carrier RN8012, Bulk cargo container, Liquid tank (herbicid, milk, slurry, water).
+RN 8012: 
+Price: 8000 €
+Color configuration
+
+Bulk cargo container:
+Price: 2000 €
+Capacity: 7000l
+Color configuration
+
+Liquid tanks:
+Price: 1500 €
+Capacity: 5000l
+Color configuration
+
+Manure system ready (For PC)
+
+Changelog 1.0.1.0:
+Fixed the physics of the loaded carrier.
+Container collision fixed.
+Improved animation of container loading chains.
+Fixed refueling from a diesel tank.]]></en>
+        <de><![CDATA[Enthält: Absetzmulden Anhänger RN8012, Mulde, Tank Diesel(Pflanzenschutz, Milch, Gülle, Wasser).
+RN 8012 :
+Preis: 8000 €
+Farbkonfiguration
+
+Mulde :
+Preis: 2000 €
+Kapazität: 7000l
+Farbkonfiguration
+
+Tanks :
+Preis: 1500 €
+Kapazität: 5000l
+Farbkonfiguration
+
+Güllesystem ready (Für PC)
+
+Changelog 1.0.1.0:
+Die Physik des geladenen Containers wurde korrigiert.
+Containerkollision behoben.
+Verbesserte Animation von Containerladeketten.
+Festes Betanken aus einem Dieseltank.]]></de>
+        <cz><![CDATA[Obahuje: Řetězový nosič kontejnerů RN8012, Kontejner, Cisterna na diesel(herbicid, mléko, močůvku, vodu).
+RN 8012 :
+Cena: 8000 €
+Barevná konfigurace
+
+Kontejner :
+Cena: 2000 €
+Kapacita: 7000l
+Barevná konfigurace
+
+Cisterny:
+Cena: 1500 €
+Kapacita: 5000l
+Barevná konfigurace
+
+Podpora Manure system (Pro PC)
+
+Changelog 1.0.1.0:
+Opravena fyzika naloženého nosiče.
+Opravena kolize kontejneru.
+Vylepšená animace řetězů nakládání kontejneru.
+Opraveno tankování z cisterny na naftu.]]></cz>
+    </description>
+
+    <iconFilename>Store.dds</iconFilename>
+
+    <multiplayer supported="true"/>
+    <storeItems>
+        <storeItem xmlFilename="RN_8012.xml"/>
+        <storeItem xmlFilename="RN_Kontejner.xml"/>
+        <storeItem xmlFilename="RN_Cisterna_Slurry.xml"/>
+        <storeItem xmlFilename="RN_Cisterna_Herbicid.xml"/>
+        <storeItem xmlFilename="RN_Cisterna_Milk.xml"/>
+        <storeItem xmlFilename="RN_Cisterna_Fuel.xml"/>
+    </storeItems>
+
+    <specializations>
+		<specialization name="addConfiguration" className="AddConfiguration" filename="scripts/AddConfiguration.lua"/>
+	</specializations>
+
+    <vehicleTypes>
+        <type name="RNhookLiftTrailer" parent="baseAttachable" filename="$dataS/scripts/vehicles/Vehicle.lua">
+            <specialization name="hookLiftTrailer"/>
+            <specialization name="addConfiguration"/>
+        </type>
+        <type name="RNhookLiftContainerTrailerBarrel" parent="manureBarrel" filename="$dataS/scripts/vehicles/Vehicle.lua">
+            <specialization name="hookLiftContainer"/>
+        </type>
+        <type name="waterTrailerHookLift" parent="waterTrailer" filename="$dataS/scripts/vehicles/Vehicle.lua">
+            <specialization name="hookLiftContainer"/>
+        </type>
+    </vehicleTypes>
+
+	<newConfigurations>
+		<newConfiguration configurationName="armColor"	isColorConfiguration="true" />
+		<newConfiguration configurationName="textColor"	isColorConfiguration="true" />
+	</newConfigurations>
+
+    <l10n>
+        <text name="function_hookLift">
+            <en>Chain container carrier.</en>
+            <de>Absetzmuldenanhänger.</de>
+            <cz>Řetězový nosič kontejnerů.</cz>
+        </text>
+        <text name="function_hookLiftContainer">
+            <en>Containers can be filled with different types of crops and can only be lifted and transported by a chain carrier.</en>
+            <de>Behälter können mit unterschiedlichen Erntegutsorten befüllt werden und können nur mit einem Absetzmuldenanhänger angehoben und transportiert werden.</de>
+            <cz>Kontejnery lze plnit různými druhy plodin, zvedat a přepravovat je lze pouze pomocí řetězového nosiče.</cz>
+        </text>
+        <text name="load_container">
+            <en>Load container</en>
+            <de>Container aufladen</de>
+            <cz>Naložit kontejner</cz>
+        </text>
+        <text name="unload_container">
+            <en>Hold over container</en>
+            <de>Container befestigen</de>
+            <cz>Odložit kontejner</cz>
+        </text>
+        <text name="load_arm">
+            <en>Fold arm</en>
+            <de>Arm einklappen</de>
+            <cz>Složit ramena</cz>
+        </text>
+        <text name="unload_arm">
+            <en>Unfold arm</en>
+            <de>Arm ausklappen</de>
+            <cz>Rozložit ramena</cz>
+        </text>
+        <text name="configuration_Digestat">
+            <en>Digestat</en>
+            <de>Gärreste</de>
+            <cz>Digestát</cz>
+        </text>
+        <text name="configuration_Water">
+            <en>Water</en>
+            <de>Wasser</de>
+            <cz>Voda</cz>
+        </text>
+        <text name="configuration_Liquid">
+            <en>Liquid</en>
+            <de>Flüssig</de>
+            <cz>Tekuté hnojivo</cz>
+        </text>
+        <text name="configuration_Herbicid">
+            <en>Herbicide</en>
+            <de>Pflanzenschutz</de>
+            <cz>Herbicid</cz>
+        </text>
+        <text name="configuration_Diesel">
+            <en>Diesel</en>
+            <de>Diesel</de>
+            <cz>Diesel</cz>
+        </text>
+        <text name="configuration_Milk">
+            <en>Milk</en>
+            <de>Milch</de>
+            <cz>Mléko</cz>
+        </text>
+        <text name="configuration_Slurry">
+            <en>Slurry</en>
+            <de>Gülle</de>
+            <cz>Močůvka</cz>
+        </text>
+        <text name="Blue">
+            <en>Blue</en>
+            <de>Blau</de>
+            <cz>Modrá</cz>
+        </text>
+        <text name="Black">
+            <en>Black</en>
+            <de>Schwarz</de>
+            <cz>Černá</cz>
+        </text>
+        <text name="White">
+            <en>White</en>
+            <de>Weiß</de>
+            <cz>Bílá</cz>
+        </text>
+        <text name="Yellow">
+            <en>Yellow</en>
+            <de>Gelb</de>
+            <cz>Žlutá</cz>
+        </text>
+        <text name="Gray">
+            <en>Gray</en>
+            <de>Grau</de>
+            <cz>Šedá</cz>
+        </text>
+        <text name="Green">
+            <en>Green</en>
+            <de>Grün</de>
+            <cz>Zelená</cz>
+        </text>
+        <text name="Red">
+            <en>Red</en>
+            <de>Rot</de>
+            <cz>Červená</cz>
+        </text>
+        <text name="RAL3000">
+            <en>Fiery red</en>
+            <de>Feuerrot</de>
+            <cz>Ohnivě červená</cz>
+        </text>
+        <text name="RAL3020">
+            <en>Traffic red</en>
+            <de>Verkehrsrot</de>
+            <cz>Dopravní červená</cz>
+        </text>
+        <text name="RAL5005">
+            <en>Signal blue</en>
+            <de>Signalblau</de>
+            <cz>Signální modrá</cz>
+        </text>
+        <text name="RAL5015">
+            <en>Sky blue</en>
+            <de>Himmelblau</de>
+            <cz>Nebeská modrá</cz>
+        </text>
+        <text name="RAL5021">
+            <en>Water blue</en>
+            <de>Wasserblau</de>
+            <cz>Vodní modrá</cz>
+        </text>
+        <text name="RAL5025">
+            <en>Pearl blue</en>
+            <de>Perlblau</de>
+            <cz>Perleťová modrá</cz>
+        </text>
+        <text name="RAL6004">
+            <en>Blue-green</en>
+            <de>Blau-Grün</de>
+            <cz>Modrozelená</cz>
+        </text>
+        <text name="RAL6005">
+            <en>Mossy green</en>
+            <de>Moosgrün</de>
+            <cz>Mechová zelená</cz>
+        </text>
+        <text name="RAL6013">
+            <en>Reed green</en>
+            <de>Schilfgrün</de>
+            <cz>Rákosová zelená</cz>
+        </text>
+        <text name="RAL6016">
+            <en>Turquoise green</en>
+            <de>Türkisgrün</de>
+            <cz>Tyrkysová zelená</cz>
+        </text>
+        <text name="RAL6021">
+            <en>Pale green</en>
+            <de>Blasses Grün</de>
+            <cz>Bledězelená</cz>
+        </text>
+        <text name="RAL6025">
+            <en>Green</en>
+            <de>Grün</de>
+            <cz>Zelená</cz>
+        </text>
+        <text name="RAL6032">
+            <en>Signal green</en>
+            <de>Signalgrün</de>
+            <cz>Signální zelená</cz>
+        </text>
+        <text name="RAL6033">
+            <en>Turquoise mint</en>
+            <de>Türkis-Minze</de>
+            <cz>Tyrkysová mátová</cz>
+        </text>
+        <text name="RAL6034">
+            <en>Pastel turquoise</en>
+            <de>Pastell-Türkis</de>
+            <cz>Pastelová tyrkysová</cz>
+        </text>
+        <text name="RAL7031">
+            <en>Gray-blue</en>
+            <de>Grau-Blau</de>
+            <cz>Šedomodrá</cz>
+        </text>
+        <text name="RAL7035">
+            <en>Light grey</en>
+            <de>Hellgrau</de>
+            <cz>Světle šedá</cz>
+        </text>
+        <text name="RAL8022">
+            <en>Black-brown</en>
+            <de>Schwarz-Braun</de>
+            <cz>Černohnědá</cz>
+        </text>
+        <text name="RAL9004">
+            <en>Signal black</en>
+            <de>Signalschwarz</de>
+            <cz>Signální černá</cz>
+        </text>
+        <text name="FtRed">
+            <en>Fortschritt red</en>
+            <de>Fortschritt Rot</de>
+            <cz>Fortschritt červená</cz>
+        </text>
+        <text name="FtBlue">
+            <en>Fortschritt blue</en>
+            <de>Fortschritt Blau</de>
+            <cz>Fortschritt modrá</cz>
+        </text>
+        <text name="FtDarkGreen">
+            <en>Fortschritt dark green</en>
+            <de>Fortschritt Dunkelgrün</de>
+            <cz>Fortschritt tmavě zelená</cz>
+        </text>
+        <text name="FtDarkBrown">
+            <en>Fortschritt dark brown</en>
+            <de>Fortschritt Dunkelbraun</de>
+            <cz>Fortschritt tmavě hnědá</cz>
+        </text>
+        <text name="FtBrown">
+            <en>Fortschritt brown</en>
+            <de>Fortschritt Braun</de>
+            <cz>Fortschritt hnědá</cz>
+        </text>
+        <text name="FtLightBrown">
+            <en>Fortschritt light brown</en>
+            <de>Fortschritt Hellbraun</de>
+            <cz>Fortschritt světle hnědá</cz>
+        </text>
+        <text name="FtGreen">
+            <en>Fortschritt green</en>
+            <de>Fortschritt Grün</de>
+            <cz>Fortschritt zelená</cz>
+        </text>
+        <text name="FtWhite">
+            <en>Fortschritt white</en>
+            <de>Fortschritt Weiß</de>
+            <cz>Fortschritt bílá</cz>
+        </text>
+        <text name="FtLightGreen">
+            <en>Fortschritt light green</en>
+            <de>Fortschritt Hellgrün</de>
+            <cz>Fortschritt světle zelená</cz>
+        </text>
+        <text name="FtYellow">
+            <en>Fortschritt Yellow</en>
+            <de>Fortschritt Gelb</de>
+            <cz>Fortschritt žlutá</cz>
+        </text>
+        <text name="configuration_armColor">
+            <en>Arm</en>
+            <de>Arm</de>
+            <cz>Ramena</cz>
+        </text>
+		<text name="configuration_textColor">
+            <en>Text</en>
+            <de>Schriftzug</de>
+            <cz>Text</cz>
+        </text>
+    </l10n>
+</modDesc>

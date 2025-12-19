@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="RN_8012.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="9.0.6"/>
+  </Asset>
+
+  <Files>
+    <File fileId="10" filename="Textures/DINScrews_Mat_normal.dds"/>
+    <File fileId="11" filename="Textures/DINScrews_Mat_specular.dds"/>
+    <File fileId="3" filename="Textures/RN8012_normal.dds"/>
+    <File fileId="4" filename="Textures/RN8012_specular.dds"/>
+    <File fileId="12" filename="Textures/RN_Deco.dds"/>
+    <File fileId="5" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="13" filename="$data/shared/default_normal.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="Deco_1" materialId="5" customShaderId="5" customShaderVariation="Decal_colorMask">
+      <Texture fileId="12"/>
+      <Normalmap fileId="13"/>
+      <Glossmap fileId="4"/>
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+      <CustomParameter name="colorMat0" value="0 0 0 6"/>
+    </Material>
+    <Material name="default" materialId="6" diffuseColor="0.494118 0.494118 0.494118 1">
+    </Material>
+    <Material name="DINScrews_Mat" materialId="7" diffuseColor="0.8 0.8 0.8 1" customShaderId="5">
+      <Normalmap fileId="10"/>
+      <Glossmap fileId="11"/>
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+    </Material>
+    <Material name="i3d_default_material" materialId="8" diffuseColor="0.8 0.8 0.8 1" specularColor="0.6 1 0">
+    </Material>
+    <Material name="RN8012" materialId="9" diffuseColor="0.8 0.8 0.8 1" customShaderId="5" customShaderVariation="colorMask">
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+      <CustomParameter name="colorMat0" value="0.105 0.138 0.153 0"/>
+      <CustomParameter name="colorMat1" value="0.3 0.07 0.07 0"/>
+      <CustomParameter name="colorMat2" value="0.8 0.5 0.08 0"/>
+    </Material>
+    <Material name="RN8012" materialId="10" diffuseColor="0.8 0.8 0.8 1" customShaderId="5" customShaderVariation="colorMask">
+      <Normalmap fileId="13"/>
+      <Glossmap fileId="4"/>
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="RN_8012.i3d.shapes">
+  </Shapes>
+
+
+  <Dynamics>
+  </Dynamics>
+
+  <Scene>
+      <Shape shapeId="1" name="RN_8012_Main" dynamic="true" compound="true" collisionMask="2105346" clipDistance="300" nodeId="40" materialIds="8" castsShadows="true" receiveShadows="true" nonRenderable="true">
+        <Shape shapeId="2" name="RN8012" clipDistance="300" nodeId="41" materialIds="9" castsShadows="true" receiveShadows="true" skinBindNodeIds="41 47 51 49 61 62 52 53">
+          <TransformGroup name="RN_Wheels" nodeId="42">
+            <TransformGroup name="RN_KOLO_LEVE" translation="0.836739 0.577164 -1.20027" nodeId="43"/>
+            <TransformGroup name="RN_KOLO_PRAVE" translation="-0.836739 0.577164 -1.20027" nodeId="44"/>
+          </TransformGroup>
+          <TransformGroup name="RN_Attach_joint" translation="1.18564e-05 0.389748 2.90568" rotation="-0 90 0" nodeId="45"/>
+          <TransformGroup name="RN_ANIMACE" nodeId="46">
+            <TransformGroup name="RN_Noha" translation="-0.000502344 0.375948 2.61032" clipDistance="300" nodeId="47">
+              <Shape shapeId="3" name="colPart02" translation="0.00523526 0.0017083 0.00144887" visibility="false" compoundChild="true" collisionMask="8194" density="0.001" nodeId="48" materialIds="6" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+            </TransformGroup>
+            <TransformGroup name="RN_Pata" translation="1.168 0.386 -2.31898" clipDistance="300" nodeId="49">
+              <Shape shapeId="4" name="RN_Coll_Patky" translation="-1.16841 0.135744 0.11888" visibility="false" compoundChild="true" collisionMask="8194" nodeId="50" materialIds="8" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+            </TransformGroup>
+            <TransformGroup name="RN_Zarazky" translation="-5.89644e-08 1.22532 -1.91586" rotation="-4.74165 1.00812e-15 -1.09519e-15" clipDistance="300" nodeId="51"/>
+            <TransformGroup name="RN_Valce" translation="5.96046e-08 1.38679 1.35131" rotation="180 5.00896e-06 180" clipDistance="300" nodeId="52">
+              <TransformGroup name="RN_Pist" clipDistance="300" nodeId="53">
+                <Shape shapeId="5" name="colPart06" translation="1.16337 0.0182836 1.191" rotation="-1.99704e-05 90 0" visibility="false" compoundChild="true" collisionMask="8194" density="0.001" nodeId="54" materialIds="6" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+                <Shape shapeId="5" name="colPart06" translation="-1.16338 0.0182835 1.19131" rotation="-1.99704e-05 90 0" visibility="false" compoundChild="true" collisionMask="8194" density="0.001" nodeId="55" materialIds="6" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+              </TransformGroup>
+              <TransformGroup name="Bone" translation="-1.16863 0.20449 0.401202" rotation="180 -5.00896e-06 180" nodeId="56"/>
+              <TransformGroup name="Bone" translation="-1.16863 0.20449 0.33044" rotation="180 -5.00896e-06 180" nodeId="57"/>
+              <TransformGroup name="Coli" translation="1.77722e-07 -1.387 1.35131" rotation="180 -5.00896e-06 180" nodeId="58">
+                <Shape shapeId="6" name="colPart06" translation="-1.1489 1.447 0.419987" rotation="6.83019e-06 90 0" visibility="false" compoundChild="true" collisionMask="8194" density="0.001" nodeId="59" materialIds="6" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+                <Shape shapeId="6" name="colPart06" translation="1.149 1.44692 0.419987" rotation="6.83019e-06 90 0" visibility="false" compoundChild="true" collisionMask="8194" density="0.001" nodeId="60" materialIds="6" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="RN_Ramena" translation="-2.98023e-08 1.36991 -1.83299" clipDistance="300" nodeId="61">
+              <TransformGroup name="RN_Kladky" translation="-1.40071e-06 2.28315 1.3888" clipDistance="300" nodeId="62">
+                <TransformGroup name="componentsJoints" translation="1.43051e-06 0 0.000249982" nodeId="63">
+                  <TransformGroup name="componentJoint_Retez1" translation="1.007 0 -0.0700531" nodeId="64"/>
+                  <TransformGroup name="componentJoint_Retez2" translation="1.007 0 0.07" nodeId="65"/>
+                  <TransformGroup name="componentJoint_Retez3" translation="-1.007 0 -0.0700531" nodeId="66"/>
+                  <TransformGroup name="componentJoint_Retez4" translation="-1.007 0 0.07" nodeId="67"/>
+                </TransformGroup>
+                <TransformGroup name="Retez_vis" translation="1.43051e-06 -3.65306 0.44419" visibility="false" nodeId="68">
+                  <Shape shapeId="7" name="RN_Retez.002" translation="1.01249 3.65306 -0.51374" rotation="27.9914 0 -1.5" clipDistance="300" nodeId="69" materialIds="9" castsShadows="true" receiveShadows="true"/>
+                  <Shape shapeId="7" name="RN_Retez.001" translation="1.01249 3.65306 -0.37407" rotation="-28 -0 -1.5" clipDistance="300" nodeId="70" materialIds="9" castsShadows="true" receiveShadows="true"/>
+                  <Shape shapeId="7" name="RN_Retez.003" translation="-1.00046 3.65306 -0.51374" rotation="28 -0 1.5" clipDistance="300" nodeId="71" materialIds="9" castsShadows="true" receiveShadows="true"/>
+                  <Shape shapeId="7" name="RN_Retez.004" translation="-1.00046 3.65306 -0.37407" rotation="-28 -0 1.5" clipDistance="300" nodeId="72" materialIds="9" castsShadows="true" receiveShadows="true"/>
+                </TransformGroup>
+                <TransformGroup name="RN_Attach_Kontejner" translation="0 -1.52865 0.88405" nodeId="73">
+                  <TransformGroup name="RN_Attach_REF" rotation="-0 90 0" nodeId="74"/>
+                </TransformGroup>
+              </TransformGroup>
+              <TransformGroup name="RN_Pist_ramena" translation="-6.18399e-07 0.01696 1.04821" nodeId="75">
+                <TransformGroup name="RN_Pist_REF" rotation="180 -5.00896e-06 180" nodeId="76"/>
+              </TransformGroup>
+              <Shape shapeId="8" name="RN_Srouby_Ramena" translation="-3.06964e-06 2.33919 1.62948" clipDistance="300" nodeId="77" materialIds="7" castsShadows="true" receiveShadows="true"/>
+              <Shape shapeId="9" name="RN_Deco_Ramena" translation="1.24117 2.01959 1.47331" nodeId="78" materialIds="5" castsShadows="true" receiveShadows="true"/>
+              <TransformGroup name="Coll" translation="2.98023e-08 -1.36991 1.83299" nodeId="79">
+                <Shape shapeId="10" name="RN_Ramena1_colli" translation="1.16957 2.35052 -0.874887" rotation="22.8776 -0 0" visibility="false" compoundChild="true" collisionMask="8194" nodeId="80" materialIds="8" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+                <Shape shapeId="11" name="RN_Ramena2_colli" translation="-1.16957 2.35052 -0.874887" rotation="22.8776 -0 0" visibility="false" compoundChild="true" collisionMask="8194" nodeId="81" materialIds="8" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+                <Shape shapeId="12" name="RN_Ramena3_colli" translation="0 3.70205 -0.215628" rotation="22.8776 -0 0" visibility="false" compoundChild="true" collisionMask="8194" nodeId="82" materialIds="8" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+              </TransformGroup>
+            </TransformGroup>
+          </TransformGroup>
+          <TransformGroup name="Deco" nodeId="83">
+            <Shape shapeId="13" name="RN_Srouby" translation="-0.392302 0.749386 -0.0815207" clipDistance="300" nodeId="84" materialIds="7" castsShadows="true" receiveShadows="true"/>
+            <TransformGroup name="Hadice" nodeId="85">
+              <TransformGroup name="RN_Elektrika_join" translation="0.0418133 1.17369 1.99941" nodeId="86">
+                <Shape shapeId="14" name="RN_Elektrika" translation="0 0 0.00052011" clipDistance="300" nodeId="87" materialIds="9" castsShadows="true" receiveShadows="true">
+                  <TransformGroup name="RN_Elektrika_koncovka" translation="0.0983047 -0.670523 0.13888" rotation="90 -0 0" nodeId="88"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="RN_Hadice_Attach" translation="-0.0400001 1.52767 1.635" nodeId="89">
+                <Shape shapeId="15" name="RN_Hadice" translation="0 0 5.00679e-05" clipDistance="300" nodeId="90" materialIds="9" castsShadows="true" receiveShadows="true">
+                  <TransformGroup name="RN_hydra1_Koncovka" translation="-0.402723 -0.791888 0.18232" rotation="90 -0 0" nodeId="91"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="RN_Hadice1_Attach" translation="0.0399998 1.57239 1.635" nodeId="92">
+                <Shape shapeId="16" name="RN_Hadice.001" translation="0 0 5.00679e-05" clipDistance="300" nodeId="93" materialIds="9" castsShadows="true" receiveShadows="true">
+                  <TransformGroup name="RN_hydra2_Koncovka" translation="0.461596 -0.791422 0.18232" rotation="90 -0 0" nodeId="94"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="RN_Hadice_vzduch_join" translation="-0.0387335 1.17427 2.001" nodeId="95">
+                <Shape shapeId="17" name="RN_Hadice_vzduch" translation="0 0 0.00041008" clipDistance="300" nodeId="96" materialIds="9" castsShadows="true" receiveShadows="true">
+                  <TransformGroup name="RN_vzduch_koncovka" translation="-0.149933 -0.697169 0.19028" rotation="90 -0 0" nodeId="97"/>
+                </Shape>
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="Bone.001" translation="0.141708 1.57234 1.54746" rotation="-2.50448e-06 -0 0" nodeId="98"/>
+            <TransformGroup name="Bone.001" translation="0.141708 1.52762 1.54746" rotation="-2.50448e-06 -0 0" nodeId="99"/>
+            <Shape shapeId="18" name="RN_Hadice_valce.002" translation="0 -1.19209e-07 0" nodeId="100" materialIds="10" castsShadows="true" receiveShadows="true" skinBindNodeIds="98 56"/>
+            <Shape shapeId="19" name="RN_Hadice_valce.003" translation="0 -1.19209e-07 0" nodeId="101" materialIds="10" castsShadows="true" receiveShadows="true" skinBindNodeIds="99 57"/>
+            <TransformGroup name="Coll" nodeId="102">
+              <Shape shapeId="20" name="Col_podlaha" translation="0 1.28025 -0.0480133" compoundChild="true" collisionMask="8194" nodeId="103" materialIds="8" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+              <Shape shapeId="21" name="Col_podlaha.001" translation="0 1.28397 -0.0480133" visibility="false" compoundChild="true" collisionMask="8194" nodeId="104" materialIds="8" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+              <Shape shapeId="22" name="coll1" translation="-1.49012e-08 0.773373 1.39033" visibility="false" compoundChild="true" collisionMask="8194" clipDistance="300" nodeId="105" materialIds="8" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+              <Shape shapeId="23" name="coll2" translation="-1.49012e-08 0.72559 2.48562" visibility="false" compoundChild="true" collisionMask="8194" clipDistance="300" nodeId="106" materialIds="8" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+            </TransformGroup>
+            <TransformGroup name="RN_Lights" nodeId="107">
+              <TransformGroup name="RN_Back_Left" translation="1.17166 0.991606 -2.42" rotation="-90 -0 180" scale="1.4 1 1.4" nodeId="108"/>
+              <TransformGroup name="RN_Back_Right" translation="-1.172 0.991606 -2.42" rotation="-90 -0 180" scale="1.4 1 1.4" nodeId="109"/>
+              <TransformGroup name="Odrazky" nodeId="110">
+                <TransformGroup name="Odrazka_1" translation="1.28839 1.32834 -1.59" rotation="0 -0 -90" nodeId="111"/>
+                <TransformGroup name="Odrazka_2" translation="1.28839 1.32834 -0.8" rotation="0 -0 -90" nodeId="112"/>
+                <TransformGroup name="Odrazka_3" translation="1.28839 1.32834 0.32" rotation="0 -0 -90" nodeId="113"/>
+                <TransformGroup name="Odrazka_4" translation="-1.288 1.32834 0.32" rotation="0 -0 90" nodeId="114"/>
+                <TransformGroup name="Odrazka_5" translation="-1.288 1.32834 -0.8" rotation="0 -0 90" nodeId="115"/>
+                <TransformGroup name="Odrazka_6" translation="-1.288 1.32834 -1.59" rotation="0 -0 90" nodeId="116"/>
+              </TransformGroup>
+              <TransformGroup name="Lights" nodeId="117">
+                <TransformGroup name="backLights" translation="0 1.04268 -2.52776" clipDistance="300" nodeId="118">
+                  <Light name="backLightsHigh1" translation="-1.178 2.79514e-16 0" rotation="-15 -0 0" clipDistance="300" nodeId="119" type="spot" color="0.5 0 0" emitDiffuse="true" emitSpecular="true" range="2.5" coneAngle="130" dropOff="2">
+                    <Light name="backLightsHigh2" translation="2.35666 6.67248e-20 -6.442e-16" clipDistance="300" nodeId="120" type="spot" color="0.5 0 0" emitDiffuse="true" emitSpecular="true" range="2.5" coneAngle="130" dropOff="2"/>
+                  </Light>
+                </TransformGroup>
+                <TransformGroup name="turnLights" translation="0 0.983987 -2.53929" clipDistance="300" nodeId="121">
+                  <Light name="turnLightLeftBack" translation="1.178 5.55112e-17 0.0401476" rotation="-8 -10 0" clipDistance="300" nodeId="122" type="spot" color="0.31 0.14 0" emitDiffuse="true" emitSpecular="true" range="4" coneAngle="120" dropOff="3"/>
+                  <Light name="turnLightRightBack" translation="-1.178 1.00614e-16 0" rotation="-8 10 0" clipDistance="300" nodeId="123" type="spot" color="0.31 0.14 0" emitDiffuse="true" emitSpecular="true" range="4" coneAngle="120" dropOff="3"/>
+                </TransformGroup>
+                <TransformGroup name="brakeLights" translation="0 0.942534 -2.52555" clipDistance="300" nodeId="124">
+                  <Light name="brakeLight" translation="-1.178 2.79514e-16 -5.07166e-16" rotation="-15 -0 0" clipDistance="300" nodeId="125" type="spot" color="0.5 0 0" emitDiffuse="true" emitSpecular="true" range="2.5" coneAngle="130" dropOff="2">
+                    <Light name="brakeLights" translation="2.32446 6.67248e-20 -6.442e-16" clipDistance="300" nodeId="126" type="spot" color="0.5 0 0" emitDiffuse="true" emitSpecular="true" range="2.5" coneAngle="130" dropOff="2"/>
+                  </Light>
+                </TransformGroup>
+              </TransformGroup>
+            </TransformGroup>
+            <Shape shapeId="24" name="RN_Deco_Podvozek" translation="1.32023 1.47272 -1.19384" nodeId="127" materialIds="5" castsShadows="true" receiveShadows="true"/>
+            <TransformGroup name="Park" translation="-0.342947 1.2247 1.94017" rotation="90.195 -52.869 -0.012" nodeId="128">
+              <TransformGroup name="Park1" translation="2.98023e-05 -0.0131544 0.176535" rotation="-2.66804e-08 -3.33505e-08 1.70755e-06" nodeId="129"/>
+            </TransformGroup>
+            <TransformGroup name="Park" translation="0.343 1.2247 1.94017" rotation="90.195 52.869 -0.012" nodeId="130">
+              <TransformGroup name="Park1" translation="2.98023e-05 -0.0131544 0.176535" rotation="-2.66804e-08 -3.33505e-08 1.70755e-06" nodeId="131"/>
+            </TransformGroup>
+            <TransformGroup name="licensePlate" translation="1.16224 0.734806 -2.43105" rotation="173.066 -0.446695 -179.946" nodeId="132"/>
+          </TransformGroup>
+        </Shape>
+      </Shape>
+      <Shape shapeId="25" name="RN_chain_component2" translation="1.01249 3.65306 -0.51374" dynamic="true" compound="true" collision="false" collisionMask="2105368" dynamicFriction="1" angularDamping="0" density="10" clipDistance="300" nodeId="133" materialIds="8" nonRenderable="true">
+        <Shape shapeId="7" name="RN_Retez.002" clipDistance="300" nodeId="134" materialIds="9" castsShadows="true" receiveShadows="true"/>
+      </Shape>
+      <Shape shapeId="26" name="RN_chain_component3" translation="1.01249 3.65306 -0.37407" dynamic="true" compound="true" collision="false" collisionMask="2105368" dynamicFriction="1" density="10" clipDistance="300" nodeId="135" materialIds="8" nonRenderable="true">
+        <Shape shapeId="7" name="RN_Retez.001" clipDistance="300" nodeId="136" materialIds="9" castsShadows="true" receiveShadows="true"/>
+      </Shape>
+      <Shape shapeId="27" name="RN_chain_component4" translation="-1.00046 3.65306 -0.51374" dynamic="true" compound="true" collision="false" collisionMask="2105368" dynamicFriction="1" angularDamping="0" density="10" clipDistance="300" nodeId="137" materialIds="8" nonRenderable="true">
+        <Shape shapeId="7" name="RN_Retez.003" clipDistance="300" nodeId="138" materialIds="9" castsShadows="true" receiveShadows="true"/>
+      </Shape>
+      <Shape shapeId="28" name="RN_chain_component5" translation="-1.00046 3.65306 -0.37407" dynamic="true" compound="true" collision="false" collisionMask="2105368" dynamicFriction="1" density="10" clipDistance="300" nodeId="139" materialIds="8" nonRenderable="true">
+        <Shape shapeId="7" name="RN_Retez.004" clipDistance="300" nodeId="140" materialIds="9" castsShadows="true" receiveShadows="true"/>
+      </Shape>
+  </Scene>
+
+</i3D>

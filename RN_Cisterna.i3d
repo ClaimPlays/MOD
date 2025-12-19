@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="RN_Cisterna.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="9.0.4"/>
+  </Asset>
+
+  <Files>
+    <File fileId="10" filename="Textures/DINScrews_Mat_normal.dds"/>
+    <File fileId="11" filename="Textures/DINScrews_Mat_specular.dds"/>
+    <File fileId="3" filename="Textures/RN_Cisterna_Normal.dds"/>
+    <File fileId="4" filename="Textures/RN_Cisterna_Specular.dds"/>
+    <File fileId="13" filename="Textures/RN_Deco.dds"/>
+    <File fileId="15" filename="Textures/camlock_normal.png"/>
+    <File fileId="16" filename="Textures/camlock_specular.png"/>
+    <File fileId="17" filename="Textures/valves1_normal.png"/>
+    <File fileId="18" filename="Textures/valves1_specular.png"/>
+    <File fileId="5" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="14" filename="$data/shared/default_normal.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="camlock_mat" materialId="5" diffuseColor="0.494118 0.494118 0.494118 1" customShaderId="5" customShaderVariation="colorMask">
+      <Normalmap fileId="15"/>
+      <Glossmap fileId="16"/>
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+      <CustomParameter name="colorMat0" value="0.0278 0.0254 0.0231 0"/>
+    </Material>
+    <Material name="Deco_1" materialId="6" customShaderId="5" customShaderVariation="Decal_colorMask">
+      <Texture fileId="13"/>
+      <Normalmap fileId="14"/>
+      <Glossmap fileId="4"/>
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+      <CustomParameter name="colorMat0" value="0 0 0 0"/>
+    </Material>
+    <Material name="DINScrews_Mat.004" materialId="7" diffuseColor="0.8 0.8 0.8 1" customShaderId="5" customShaderVariation="colorMask">
+      <Normalmap fileId="10"/>
+      <Glossmap fileId="11"/>
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+    </Material>
+    <Material name="DINScrews_Mat.004" materialId="8" diffuseColor="1 1 1 1" customShaderId="5" customShaderVariation="colorMask">
+      <Normalmap fileId="10"/>
+      <Glossmap fileId="11"/>
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+    </Material>
+    <Material name="i3d_default_material" materialId="9" diffuseColor="0.8 0.8 0.8 1" specularColor="0.6 1 0">
+    </Material>
+    <Material name="Kontejnery" materialId="10" diffuseColor="0.8 0.8 0.8 1" customShaderId="5" customShaderVariation="colorMask">
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+      <CustomParameter name="colorMat0" value="0.2 0.32 0.35 0"/>
+    </Material>
+    <Material name="lambert1" materialId="11" diffuseColor="0.494118 0.494118 0.494118 1" customShaderId="5">
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+    </Material>
+    <Material name="valves8inch_mat" materialId="12" diffuseColor="0.8 0.8 0.8 1" customShaderId="5" customShaderVariation="colorMask">
+      <Normalmap fileId="17"/>
+      <Glossmap fileId="18"/>
+      <CustomParameter name="RDT" value="1 1 0 0"/>
+      <CustomParameter name="colorMat0" value="0.005 0.085 0.035 0"/>
+      <CustomParameter name="colorMat1" value="0.7 0 0 0"/>
+      <CustomParameter name="colorMat2" value="0.015 0.16 0.075 0"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="RN_Cisterna.i3d.shapes">
+  </Shapes>
+
+
+  <Dynamics>
+  </Dynamics>
+
+  <Scene>
+      <Shape shapeId="1" name="RN_Cisterna_main" translation="0 0 -0.034" dynamic="true" compound="true" collisionMask="10494210" density="0.0001" clipDistance="300" nodeId="35" materialIds="9" castsShadows="true" receiveShadows="true" nonRenderable="true">
+        <Shape shapeId="2" name="RN_Cisterna" translation="0 0 0.034" clipDistance="300" nodeId="36" materialIds="10" castsShadows="true" receiveShadows="true">
+          <TransformGroup name="RN_Attach_Kontejner" translation="0 0.84 0.883912" rotation="-0 90 0" nodeId="37"/>
+          <TransformGroup name="Deco" nodeId="38">
+            <Shape shapeId="3" name="RN_ciste_coll" translation="0 0.0734024 -0.033" visibility="false" compoundChild="true" collisionMask="8194" nodeId="39" materialIds="9" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+            <Shape shapeId="4" name="M30_Head" translation="2.45636e-08 1.356 0.303" clipDistance="300" nodeId="40" materialIds="8" castsShadows="true" receiveShadows="true"/>
+            <Shape shapeId="5" name="Drzaky" visibility="false" clipDistance="300" nodeId="41" materialIds="10" castsShadows="true" receiveShadows="true"/>
+          </TransformGroup>
+          <TransformGroup name="fillUnit" nodeId="42">
+            <Shape shapeId="6" name="exactFillRootNode" translation="0 0 -0.0326052" visibility="false" kinematic="true" compound="true" collisionMask="1073741824" nodeId="43" materialIds="9" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+            <Shape shapeId="7" name="fillTrigger" kinematic="true" compound="true" trigger="true" collisionMask="6291456" nodeId="44" materialIds="11" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+            <TransformGroup name="dischargeNode" translation="0 0.765582 -2.08092" nodeId="45"/>
+            <Shape shapeId="8" name="dischargeTrigger" kinematic="true" compound="true" trigger="true" collisionMask="1073741824" nodeId="46" materialIds="11" castsShadows="true" receiveShadows="true" nonRenderable="true"/>
+          </TransformGroup>
+          <TransformGroup name="tipOccluder" nodeId="47">
+            <TransformGroup name="tipOcclusionArea1Start" translation="1.51615 0 1.8" nodeId="48"/>
+            <TransformGroup name="tipOcclusionArea1Width" translation="-1.516 0 1.8" nodeId="49"/>
+            <TransformGroup name="tipOcclusionArea1Height" translation="1.51615 0 -1.8" nodeId="50"/>
+          </TransformGroup>
+          <TransformGroup name="Change_icon" nodeId="51">
+            <Shape shapeId="9" name="RN_Deco_Digestat" visibility="false" clipDistance="300" nodeId="52" materialIds="6" castsShadows="true" receiveShadows="true"/>
+            <Shape shapeId="10" name="RN_Deco_Water" visibility="false" clipDistance="300" nodeId="53" materialIds="6" castsShadows="true" receiveShadows="true"/>
+            <Shape shapeId="11" name="RN_Deco_Liquid" visibility="false" clipDistance="300" nodeId="54" materialIds="6" castsShadows="true" receiveShadows="true"/>
+            <Shape shapeId="12" name="RN_Deco_Herbicid" visibility="false" clipDistance="300" nodeId="55" materialIds="6" castsShadows="true" receiveShadows="true"/>
+            <Shape shapeId="13" name="RN_Deco_Fuel" visibility="false" clipDistance="300" nodeId="56" materialIds="6" castsShadows="true" receiveShadows="true"/>
+            <Shape shapeId="14" name="RN_Deco_Milk" visibility="false" clipDistance="300" nodeId="57" materialIds="6" castsShadows="true" receiveShadows="true"/>
+            <Shape shapeId="15" name="RN_Deco_Slurry" visibility="false" clipDistance="300" nodeId="58" materialIds="6" castsShadows="true" receiveShadows="true"/>
+          </TransformGroup>
+        </Shape>
+        <Shape shapeId="16" name="camlock_male_flange" translation="0 0.251211 -1.48298" rotation="0 90 0" visibility="false" clipDistance="300" nodeId="59" materialIds="5" castsShadows="true" receiveShadows="true">
+          <TransformGroup name="connector_node" translation="0.115 -2.09549e-24 -6.16298e-33" rotation="0 90 0" nodeId="60"/>
+        </Shape>
+        <Shape shapeId="17" name="hose_connector" translation="0 0.304988 -1.48282" rotation="-0 90 0" visibility="false" clipDistance="300" nodeId="61" materialIds="12" castsShadows="true" receiveShadows="true" skinBindNodeIds="61 62 63 64">
+          <TransformGroup name="handle_connector" translation="0.0588567 0.112407 -0.0257013" rotation="0 0 -150" clipDistance="300" nodeId="62"/>
+          <TransformGroup name="hose_clamp" translation="0.13248 -0.136818 0.00015129" rotation="0 0 -20" clipDistance="300" nodeId="63">
+            <TransformGroup name="link" translation="3.78788e-05 0.224781 0.000225914" rotation="0 0 60" clipDistance="300" nodeId="64"/>
+          </TransformGroup>
+          <TransformGroup name="connector_node" translation="0.065 1.19261e-18 0" rotation="0 90 0" nodeId="65"/>
+          <Shape shapeId="18" name="M30_Head.001" translation="0.00925004 -0.0709464 0.076" rotation="-0 -90 0" clipDistance="300" nodeId="66" materialIds="7" castsShadows="true" receiveShadows="true">
+            <Shape shapeId="18" name="M30_Head.001" translation="0 0.140913 0" clipDistance="300" nodeId="67" materialIds="7" castsShadows="true" receiveShadows="true"/>
+          </Shape>
+        </Shape>
+        <Shape shapeId="19" name="RN_Cisterna_Koncovka_nafta" translation="2.6077e-08 0.368435 -1.46575" visibility="false" clipDistance="300" nodeId="68" materialIds="10" castsShadows="true" receiveShadows="true"/>
+        <Shape shapeId="20" name="RN_Cisterna_Koncovka" translation="0 0.399637 -1.483" clipDistance="300" nodeId="69" materialIds="10" castsShadows="true" receiveShadows="true">
+          <Shape shapeId="21" name="RN_Cisterna_Paka" translation="0.111 0.11532 -0.03306" clipDistance="300" nodeId="70" materialIds="10" castsShadows="true" receiveShadows="true"/>
+        </Shape>
+        <TransformGroup name="Attach_hose" translation="0 0 0.034" nodeId="71">
+          <TransformGroup name="Park" translation="0.528288 1.43135 -1.419" nodeId="72"/>
+          <TransformGroup name="Park1" translation="-0.528288 1.43135 -1.41864" nodeId="73"/>
+        </TransformGroup>
+      </Shape>
+  </Scene>
+
+  <UserAttributes>
+    <UserAttribute nodeId="59">
+      <Attribute name="connectorNode" type="string" value="0"/>
+    </UserAttribute>
+    <UserAttribute nodeId="61">
+      <Attribute name="connectorNode" type="string" value="2"/>
+    </UserAttribute>
+  </UserAttributes>
+
+</i3D>
